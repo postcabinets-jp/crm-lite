@@ -33,7 +33,7 @@ export async function createContact(formData: FormData) {
     company: formData.get('company'),
     position: formData.get('position'),
     status: formData.get('status') || 'lead',
-    tags: formData.get('tags'),
+    tags: formData.get('tags') ?? undefined,
     notes: formData.get('notes'),
   })
   if (!parsed.success) {
@@ -75,7 +75,7 @@ export async function updateContact(formData: FormData) {
     company: formData.get('company'),
     position: formData.get('position'),
     status: formData.get('status'),
-    tags: formData.get('tags'),
+    tags: formData.get('tags') ?? undefined,
     notes: formData.get('notes'),
   })
   if (!parsed.success) {

@@ -1,121 +1,117 @@
+<p align="center"><img src="docs/cover.png" alt="CRM Lite: Track contacts, companies, and deals on a pipeline board." width="100%"></p>
+
 # CRM Lite
 
-Pipedriveの代替となるOSS軽量CRM。SMB・SaaS企業向けに、コンタクト管理・パイプライン・アクティビティ・レポートを1つのアプリで提供。
+**Track contacts, companies, and deals on a pipeline board.** Open-source, self-hosted alternative to Pipedrive.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fpostcabinets-jp%2Fcrm-lite&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY&project-name=crm-lite)
+顧客・会社・商談をボードで管理するCRMです。Pipedriveの代わりに、自分の環境で動かせるオープンソースです。
 
-## 機能
+[![CI](https://github.com/postcabinets-jp/crm-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/postcabinets-jp/crm-lite/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-111111)](LICENSE)
+![TypeScript](https://img.shields.io/badge/TypeScript-111111?logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-111111?logo=nextdotjs&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-111111?logo=supabase&logoColor=white)
 
-- **コンタクト管理** — タグ・ステータス・メモ付きの顧客データベース。CSVインポート対応。
-- **会社（アカウント）管理** — 1社につき全コンタクト・案件・アクティビティを集約表示。
-- **案件パイプライン** — カンバンビュー（ドラッグ&ドロップ）＋リストビュー。ステージ別金額管理。
-- **アクティビティ追跡** — 電話・メール・会議・タスク・メモを案件/コンタクトに紐付け。
-- **レポート** — パイプライン金額・月別トレンド・ステージ別案件数・勝率・加重予測収益。
-- **シーケンス（Phase 2）** — 自動メールフォローアップ。Resend連携。
-- **認証** — メール/パスワード + Google OAuth（Supabase Auth）。
-- **RLS完全対応** — 全テーブルにRow Level Securityを適用。データリークなし。
-- **セルフホスト可能** — Supabase CLI + Vercelで5分デプロイ。
+[English](#english) · [日本語](#日本語)
 
-## 競合比較
+## English
 
-| 機能 | CRM Lite | Pipedrive Growth | Freshsales Pro |
-|---|---|---|---|
-| 料金（10名） | $0（OSS）/ $9定額 | $240/mo | $390/mo |
-| パイプラインカンバン | ✅ | ✅ | ✅ |
-| レポート | ✅ 全プラン | ❌ Pro以上 | ❌ Pro以上 |
-| 自己ホスト | ✅ | ❌ | ❌ |
-| per-user課金なし | ✅ | ❌ | ❌ |
+> **Early stage.** This app has not had a security review. Try it, fork it, and build on it, but don't store real customer data in it yet.
 
-## クイックスタート
+### What it does
 
-### 1. Supabaseプロジェクトを作成
+- **Contacts** — add people with their company and contact details
+- **Companies** — add and list companies
+- **Deals** — add sales opportunities
+- **Pipeline** — move deals between stages
 
-[supabase.com](https://supabase.com) でプロジェクトを新規作成し、`SUPABASE_URL` と `ANON_KEY` を取得。
+### Not built yet
 
-### 2. スキーマを適用
+- **Editing contacts, companies and deals, and logging activities** — server code exists, screens do not
+- **Email sequences** — there is no automated follow-up yet
 
-```bash
-# Supabase CLIを使う場合
-supabase db push
+### Run it locally
 
-# またはSupabase SQL Editorに貼り付け
-cat supabase/migrations/20240101000000_initial.sql
-```
+You need Node.js 22 and a [Supabase](https://supabase.com) project.
 
-### 3. ローカル起動
+1. Clone and install.
 
-```bash
-git clone https://github.com/postcabinets-jp/crm-lite
-cd crm-lite
-cp .env.example .env.local
-# .env.local にSupabase URLとANON KEYを設定
-npm install
-npm run dev
-```
+   ```bash
+   git clone https://github.com/postcabinets-jp/crm-lite.git
+   cd crm-lite
+   npm install
+   ```
 
-### 4. Vercelにデプロイ
+2. Run the migration in the Supabase SQL editor.
 
-```bash
-vercel --prod
-# または上部のDeploy with Vercelボタン
-```
+   - `supabase/migrations/20240101000000_initial.sql`
 
-環境変数に `NEXT_PUBLIC_SUPABASE_URL` と `NEXT_PUBLIC_SUPABASE_ANON_KEY` を設定すれば完了。
+3. Create `.env.local`.
 
-### 5. シードデータ（オプション）
+   ```bash
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 
-`supabase/seed.sql` の `YOUR_USER_ID` を実際のUUIDに置換してSQL Editorで実行。
-リアルなデモデータが投入されます。
+   # optional / 任意
+   NEXT_PUBLIC_APP_URL=http://localhost:3000
+   ```
 
-## 技術スタック
+4. Start the app and open http://localhost:3000.
 
-| カテゴリ | 採用 |
-|---|---|
-| Frontend | Next.js 16 (App Router) + TypeScript strict |
-| Styling | Tailwind CSS v4 + shadcn/ui |
-| Backend | Supabase (PostgreSQL + Auth + RLS) |
-| Deploy | Vercel |
-| Email | Resend（Phase 2） |
-| 決済 | Stripe（Phase 2） |
+   ```bash
+   npm run dev
+   ```
 
-## 環境変数
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fpostcabinets-jp%2Fcrm-lite&env=NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_SUPABASE_URL&project-name=crm-lite)
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-```
+### Stack and tests
 
-詳細は `.env.example` を参照。
+Next.js 16 · React 19 · TypeScript 5 · Supabase · Tailwind CSS 4 · Zod 4 · Vitest 4
 
-## 画面構成
+`npm test` runs unit tests for input validation. There are no end-to-end tests yet.
 
-| パス | 説明 |
-|---|---|
-| `/` | ランディングページ |
-| `/register` | アカウント作成 |
-| `/login` | ログイン（メール/Google） |
-| `/onboarding` | 初期設定ウィザード |
-| `/dashboard` | KPIダッシュボード |
-| `/dashboard/contacts` | コンタクト一覧・管理 |
-| `/dashboard/companies` | 会社一覧・詳細 |
-| `/dashboard/deals` | 案件リスト |
-| `/dashboard/pipeline` | カンバンビュー |
-| `/dashboard/activities` | アクティビティ |
-| `/dashboard/sequences` | メールシーケンス |
-| `/dashboard/reports` | レポート・分析 |
-| `/dashboard/settings` | 組織設定 |
+## 日本語
 
-## セキュリティ
+> **開発の初期段階です。** セキュリティの専門的な確認は受けていません。試用や改造は自由ですが、実際の顧客データはまだ入れないでください。
 
-- 全テーブルにRLSポリシー適用（組織間データ完全分離）
-- セキュリティヘッダー: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` など
-- `/api/*` レート制限: 60req/min/IP
-- CORS: same-originのみ
+### できること
 
-## ライセンス
+- **顧客**: 顧客を会社名・連絡先つきで登録
+- **会社**: 会社を登録・一覧
+- **商談**: 案件を登録
+- **パイプライン**: 案件のステージを変更
 
-MIT
+### まだできないこと
+
+- **顧客・会社・商談の編集と活動の記録**: サーバー側の処理だけで、画面がまだありません
+- **自動フォローメール**: まだありません
+
+### 手元で動かす
+
+Node.js 22と[Supabase](https://supabase.com)のプロジェクトが必要です。
+
+1. コードを取得して、必要なパッケージを入れます。
+
+   ```bash
+   git clone https://github.com/postcabinets-jp/crm-lite.git
+   cd crm-lite
+   npm install
+   ```
+
+2. SupabaseのSQLエディタで、次のファイルを実行します。
+
+   - `supabase/migrations/20240101000000_initial.sql`
+
+3. 上の英語の手順3と同じ内容で`.env.local`を作ります。
+
+4. `npm run dev`で起動し、http://localhost:3000 を開きます。
+
+`npm test`で入力チェックの単体テストが動きます。画面を通したテストはまだありません。
+
+## License
+
+[MIT](LICENSE)
 
 ---
 
-Built by [POST CABINETS](https://postcabinets.co.jp)
+Built by [POSTCABINETS](https://post-cabinets.com) in Osaka, Japan. More projects: [github.com/postcabinets-jp](https://github.com/postcabinets-jp)
