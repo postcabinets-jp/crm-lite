@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import cover from "../../docs/cover.png";
@@ -50,11 +49,6 @@ const features = [
     ]
   }
 ];
-
-export const metadata: Metadata = {
-  title: "CRM Lite | POSTCABINETS",
-  description: "Track contacts, companies, and deals on a pipeline board. 顧客・会社・商談をボードで管理するCRMです。",
-};
 
 export default function Home() {
   return (

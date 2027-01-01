@@ -9,8 +9,13 @@ const geistSans = Geist({
 })
 
 export const metadata: Metadata = {
-  title: 'CRM Lite',
-  description: '小規模ビジネス向け軽量CRM — コンタクト・案件・アクティビティを一元管理',
+  title: "CRM Lite | POSTCABINETS",
+  description: "Track contacts, companies, and deals on a pipeline board. 顧客・会社・商談をボードで管理するCRMです。",
+  openGraph: {
+    title: "CRM Lite",
+    description: "Track contacts, companies, and deals on a pipeline board. 顧客・会社・商談をボードで管理するCRMです。",
+    type: "website",
+  },
 }
 
 export default function RootLayout({
